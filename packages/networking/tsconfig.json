@@ -5,7 +5,6 @@
 		// Pin @rbxts/t to this package's own copy. @flamework-experimental/core's declaration files import it too, and with
 		// the isolated linker roblox-ts would otherwise emit that import through core's node_modules, a path
 		// that exists only inside this repository (see docs/testing/studio.md).
-		"baseUrl": ".",
 		"paths": { "@rbxts/t": ["./node_modules/@rbxts/t"] },
 		"rootDir": "src",
 		"outDir": "out",
