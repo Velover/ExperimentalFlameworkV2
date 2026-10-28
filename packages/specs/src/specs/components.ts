@@ -17,6 +17,7 @@ import {
 	expectResolves,
 	expectThrows,
 	expectTrue,
+	overwriteStaleRegisters,
 	suite,
 } from "../testkit";
 
@@ -1396,9 +1397,11 @@ function expectReleased(components: Components, baseline: Map<string, number>, i
 /**
  * Lets the collector run until `probe`, a weak-valued table, lets go of everything in it, or the
  * rounds run out, and returns what it still holds. Lune refuses `collectgarbage("collect")`, as
- * Roblox does, so a collection is brought on by allocating, as the lifecycle specs do.
+ * Roblox does, so a collection is brought on by allocating, as the lifecycle specs do, once the
+ * slots the case's calls left behind are written over (see `overwriteStaleRegisters`).
  */
 function collectUntilReleased(probe: Map<number, object>) {
+	overwriteStaleRegisters(0);
 	for (let round = 0; round < 50 && !probe.isEmpty(); round++) {
 		const junk = new Array<object>();
 		for (let i = 0; i < 20000; i++) junk.push({ i });

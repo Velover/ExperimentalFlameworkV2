@@ -16,7 +16,7 @@ import {
 	type Module,
 } from "@flamework-experimental/core";
 import { RunService } from "@rbxts/services";
-import { expectArrayEqual, expectEqual, expectThrows, expectTrue, suite } from "../testkit";
+import { expectArrayEqual, expectEqual, expectThrows, expectTrue, overwriteStaleRegisters, suite } from "../testkit";
 
 declare const __harness: {
 	/** Fires the RunService signals the per-frame lifecycle events hang off. */
@@ -83,9 +83,11 @@ function weakProbe() {
 
 /**
  * Lune exposes no `collectgarbage("collect")`, so a collection is brought on by allocating instead,
- * until the probe lets go or the rounds run out. Returns what the probe still holds.
+ * until the probe lets go or the rounds run out, once the slots the case's calls left behind are
+ * written over (see `overwriteStaleRegisters`). Returns what the probe still holds.
  */
 function collectUntilReleased(probe: Map<object, true>) {
+	overwriteStaleRegisters(0);
 	for (let round = 0; round < 50 && probe.size() > 0; round++) {
 		const junk = new Array<object>();
 		for (let i = 0; i < 20000; i++) junk.push({ i });
