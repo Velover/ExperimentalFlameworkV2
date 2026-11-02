@@ -1,0 +1,25 @@
+// For builds with rbxts-rs (rbxtsc-fw -p tsconfig.rbxts-rs.json), which runs TypeScript 7: tsconfig.json with the
+// options TypeScript 7 removed taken out (downlevelIteration, baseUrl, moduleResolution Node) and its default of no
+// global types replaced by the ones roblox-ts needs. roblox-ts 3.0.0 builds keep using tsconfig.json.
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"downlevelIteration": null,
+		"baseUrl": null,
+		// tsconfig.json's paths without its baseUrl (src): relative to this file, plus the src-rooted imports baseUrl gave.
+		"paths": {
+			"client/*": ["./src/client/*"],
+			"server/*": ["./src/server/*"],
+			"shared/*": ["./src/shared/*"],
+			"@rbxts/t": ["./node_modules/@rbxts/t"],
+			"@rbxts/services": ["./node_modules/@rbxts/services"],
+			"@flamework-experimental/core": ["./node_modules/@flamework-experimental/core"],
+			"@flamework-experimental/components": ["./node_modules/@flamework-experimental/components"],
+			"@flamework-experimental/networking": ["./node_modules/@flamework-experimental/networking"],
+			"@flamework-experimental/testing": ["./node_modules/@flamework-experimental/testing"]
+		},
+		"types": ["types", "compiler-types"]
+	}
+}

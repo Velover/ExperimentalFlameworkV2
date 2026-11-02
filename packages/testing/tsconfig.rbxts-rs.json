@@ -1,0 +1,13 @@
+// For builds with rbxts-rs (rbxtsc-fw -p tsconfig.rbxts-rs.json), which runs TypeScript 7: tsconfig.json with the
+// options TypeScript 7 removed taken out (downlevelIteration, baseUrl, moduleResolution Node) and its default of no
+// global types replaced by the ones roblox-ts needs. roblox-ts 3.0.0 builds keep using tsconfig.json.
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"downlevelIteration": null,
+		"baseUrl": null,
+		"types": ["types", "compiler-types"]
+	}
+}
