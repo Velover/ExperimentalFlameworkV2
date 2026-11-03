@@ -1,10 +1,10 @@
 // Where the CLI's settings come from: the `flameworkTest` section of the project's
-// flamework.config.json (and `testing.entry`, for a cloud run),
-// read through the transformer's own loader so that `${NAME}` references, `.env` and `.env.local`
-// behave exactly as they do for a build. Flags and environment variables sit on top.
+// flamework.config.json (and `testing.entry`, for a cloud run), read the way the transformer reads
+// the file (./projectConfig.ts) so that `${NAME}` references, `.env` and `.env.local` behave
+// exactly as they do for a build. Flags and environment variables sit on top.
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { loadProjectConfig } from "@flamework-experimental/transformer/out/util/projectConfig.js";
+import { loadProjectConfig } from "./projectConfig.ts";
 
 export interface CloudSettings {
 	/** The experience the testing place is in: `flameworkTest.universeId`. */
@@ -62,10 +62,10 @@ export interface CloudSettings {
  * environment substituted. A directory with no config file gives empty settings, not an error:
  * the ids and the key can still come from flags and the environment. A file that still has the
  * settings where they were before 2.0.0-beta.0 (`cloud`, the CLI's keys in `testing`) is refused
- * by the loader, naming where each goes now.
+ * naming where each goes now.
  */
 export function loadCloudSettings(cwd: string, env: Record<string, string | undefined>): CloudSettings {
-	const loaded = loadProjectConfig(cwd, packageRoot(cwd), {}, env as Record<string, string>);
+	const loaded = loadProjectConfig(cwd, packageRoot(cwd), {}, env);
 	const cli = loaded.project.flameworkTest ?? {};
 	const base = loaded.configPath !== undefined ? dirname(loaded.configPath) : cwd;
 	const entry = loaded.project.testing?.entry;

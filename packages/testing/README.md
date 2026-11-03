@@ -35,7 +35,9 @@ reads them, the ones you ship included.
 Bun runs as it is. `npm install` and `pnpm add` work too, and their `flamework-test` command starts
 `bun`, so `npx flamework-test` works once Bun is on the `PATH`, and says `'"bun"' is not recognized`
 otherwise. A Node build of the CLI would need a bundling step and a second runtime to test it under,
-for a tool that already needs Studio, Rojo and, for patching, Lune.
+for a tool that already needs Studio, Rojo and, for patching, Lune. It needs neither TypeScript nor
+`@flamework-experimental/transformer`: it reads `flamework.config.json` itself, so a project built
+by another Flamework compiler runs it without them.
 
 Building is Rojo's job, so the CLI takes the file Rojo produced and does not wrap `rojo build`. Rojo
 does not create a missing output directory, which is why the file goes in the project root.
@@ -425,7 +427,7 @@ Each setting is taken from the first of these that has it:
 1. its flag;
 2. its environment variable, from the shell;
 3. the same variable from `.env` and `.env.local` next to the nearest `flamework.config.json`;
-4. that file's `flameworkTest` section, read the way the transformer reads it (so it may use
+4. that file's `flameworkTest` section, read the way the Flamework build reads the file (so it may use
    `${NAME}` itself).
 
 A setting has one name throughout: the flag is the key in kebab case, and the variable is
@@ -472,8 +474,8 @@ compiled into the place; the `testing` section is the place's own (one test's `t
 `concurrency`, `entry`), compiled in. A switch's variable reads `true` or `false` (`1`, `0`,
 `yes`, `no`, `on`, `off`; empty is off), and `--fail-on-skip=false`, `--keep-awake=false` or
 `--show-windows=false` turns one off for a run. A cloud run refuses the flags of the Studio-only
-settings and reads none of their variables or keys. The section needs
-`@flamework-experimental/transformer` 2.0.0-beta.0 or later, whose schema has it.
+settings and reads none of their variables or keys. A roblox-ts build needs
+`@flamework-experimental/transformer` 2.0.0-beta.0 or later for the section, whose schema has it.
 
 **Timeouts.** Each has its own name: `--run-timeout` is how long a run may take (each realm's in
 Studio, 120s by default; the task's in the cloud, 300s at most), `--call-timeout` how long

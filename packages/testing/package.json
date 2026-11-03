@@ -34,8 +34,7 @@
     "access": "public"
   },
   "peerDependencies": {
-    "@flamework-experimental/core": "^2.0.0-beta.0",
-    "@flamework-experimental/transformer": "^2.0.0-beta.0"
+    "@flamework-experimental/core": "^2.0.0-beta.0"
   },
   "devDependencies": {
     "@flamework-experimental/core": "workspace:*",

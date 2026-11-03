@@ -1,30 +1,12 @@
 // The transformer ships no declaration files on purpose: a game's tsconfig lists the scope in its
 // typeRoots, and TypeScript would pull a declared transformer, `typescript` types and all, into
-// every place's program. This is the one function and the one shape the CLI uses from it.
+// every place's program. The CLI reads the config file with its own reader (src/projectConfig.ts);
+// only projectConfig.test.ts loads the transformer's, a devDependency, to compare the two.
 declare module "@flamework-experimental/transformer/out/util/projectConfig.js" {
-	/** The `flameworkTest` section: the CLI's own settings. */
-	export interface FlameworkTestConfig {
-		failOnSkip?: boolean;
-		keepAwake?: boolean;
-		lockTimeout?: number;
-		lockHold?: number;
-		parallel?: number;
-		showWindows?: boolean;
-		universeId?: string;
-		placeId?: string;
-		apiKey?: string;
-		originalPlace?: string;
-	}
-
 	export interface LoadedProjectConfig {
-		project: {
-			flameworkTest?: FlameworkTestConfig;
-			testing?: {
-				entry?: string;
-			};
-		};
+		project: Record<string, unknown>;
 		configPath?: string;
-		env: Record<string, string>;
+		env: Record<string, string | undefined>;
 	}
 
 	/**
@@ -36,6 +18,6 @@ declare module "@flamework-experimental/transformer/out/util/projectConfig.js" {
 		projectDirectory: string,
 		rootDirectory: string,
 		inlineConfig: { configFile?: string },
-		processEnv?: Record<string, string>,
+		processEnv?: Record<string, string | undefined>,
 	): LoadedProjectConfig;
 }

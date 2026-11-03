@@ -3,6 +3,24 @@
 Notable changes to the `@flamework-experimental` packages. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### testing
+
+#### Changed
+
+- **`flamework-test` needs neither the transformer nor TypeScript.** It reads
+  `flamework.config.json` with a reader of its own instead of the transformer's loader, which
+  imported `typescript` to parse the file, so a project built by another Flamework compiler
+  installs neither for it. The file is found, parsed (comments and trailing commas included),
+  substituted from `.env`, `.env.local` and the process environment, and refused for the
+  settings of before 2.0.0-beta.0 as before, with the same messages; the `flameworkTest` and
+  `testing` sections are converted and checked against the same schema. Only a file that does
+  not parse says why in other words. The rest of the file is left to the build to check.
+- **No peer dependency on `@flamework-experimental/transformer`.** Nothing in the package needs it
+  at run time; a roblox-ts project still has it for its own build, which core's optional peer
+  range checks.
+
 ## 2026-10-21: every package 2.0.0-beta.0
 
 The first beta. From this release on, what [Stability](docs/stability.md) covers is frozen: it
