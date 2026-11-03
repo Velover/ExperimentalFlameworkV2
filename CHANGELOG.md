@@ -16,7 +16,8 @@ Notable changes to the `@flamework-experimental` packages. The format follows
   substituted from `.env`, `.env.local` and the process environment, and refused for the
   settings of before 2.0.0-beta.0 as before, with the same messages; the `flameworkTest` and
   `testing` sections are converted and checked against the same schema. Only a file that does
-  not parse says why in other words. The rest of the file is left to the build to check.
+  not parse says why in other words, and JavaScript-only forms TypeScript also takes (`\x41` or
+  `\'` escapes, other unknown escapes, hex or leading-dot numbers) do not parse. The rest of the file is left to the build to check.
 - **No peer dependency on `@flamework-experimental/transformer`.** Nothing in the package needs it
   at run time; a roblox-ts project still has it for its own build, which core's optional peer
   range checks.

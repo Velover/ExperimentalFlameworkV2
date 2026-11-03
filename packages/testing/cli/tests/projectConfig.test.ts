@@ -218,6 +218,11 @@ const CASES: Array<[name: string, spec: Case, expected: "ok" | "error"]> = [
 		{ files: { "flamework.config.json": '\uFEFF{ "flameworkTest": { "placeId": "1" } }' } },
 		"ok",
 	],
+	[
+		"a non-breaking space between tokens",
+		{ files: { "flamework.config.json": '{\u00A0"flameworkTest": {\u00A0"placeId": "1" } }' } },
+		"ok",
+	],
 	["an empty file", { files: { "flamework.config.json": "" } }, "ok"],
 	["a file of comments", { files: { "flamework.config.json": "// nothing yet\n/* at all */\n" } }, "ok"],
 	["a root that is a list", { files: { "flamework.config.json": "[]" } }, "error"],
@@ -331,19 +336,24 @@ describe("the schema of the sections the CLI reads", () => {
 			properties?: Record<string, Node>;
 			additionalProperties?: boolean;
 		};
-		const shape = (node: Node): unknown => ({
-			type: node.type,
-			...(node.minimum !== undefined ? { minimum: node.minimum } : {}),
-			...(node.items !== undefined ? { items: shape(node.items) } : {}),
-			...(node.properties !== undefined
-				? {
-						additionalProperties: false,
-						properties: Object.fromEntries(
-							Object.entries(node.properties).map(([key, value]) => [key, shape(value)]),
-						),
-					}
-				: {}),
-		});
+		// A keyword this comparison does not look at fails it, instead of passing unchecked.
+		const known = ["type", "minimum", "items", "properties", "additionalProperties", "default", "description"];
+		const shape = (node: Node): unknown => {
+			expect(Object.keys(node).filter((key) => !known.includes(key))).toEqual([]);
+			return {
+				type: node.type,
+				...(node.minimum !== undefined ? { minimum: node.minimum } : {}),
+				...(node.items !== undefined ? { items: shape(node.items) } : {}),
+				...(node.properties !== undefined
+					? {
+							additionalProperties: false,
+							properties: Object.fromEntries(
+								Object.entries(node.properties).map(([key, value]) => [key, shape(value)]),
+							),
+						}
+					: {}),
+			};
+		};
 		const schema = JSON.parse(
 			readFileSync(require.resolve("@flamework-experimental/transformer/flamework.config.schema.json"), "utf8"),
 		) as { properties: Record<string, Node> };

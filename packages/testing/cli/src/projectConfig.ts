@@ -363,7 +363,9 @@ function firstSchemaError(value: unknown, node: SchemaNode, pointer: string): st
  * Parses JSON with comments and trailing commas, accepting what TypeScript's tsconfig parser accepts
  * of them: `//` and `/* *\/` comments, a comma before a closing brace or bracket that follows a
  * value, a byte order mark, a tab inside a string, and an empty file (an empty object). The root
- * has to be an object, with TypeScript's own message otherwise.
+ * has to be an object, with TypeScript's own message otherwise. JavaScript-only forms TypeScript
+ * also takes (`\x41` or `\'` escapes, other unknown escapes, hex or leading-dot numbers) are
+ * refused as not parsing.
  */
 export function parseJsonc(text: string): Record<string, unknown> {
 	let json = "";
@@ -396,7 +398,8 @@ export function parseJsonc(text: string): Record<string, unknown> {
 			json += " ";
 			i = end + 2;
 		} else if (/\s/.test(char)) {
-			json += char;
+			// JSON.parse takes only these four; TypeScript also skips a non-breaking space and the like.
+			json += char === " " || char === "\t" || char === "\n" || char === "\r" ? char : " ";
 			i++;
 		} else {
 			if ((char === "}" || char === "]") && pendingComma !== -1) {
