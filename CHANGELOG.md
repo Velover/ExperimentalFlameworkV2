@@ -3,7 +3,23 @@
 Notable changes to the `@flamework-experimental` packages. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## 2026-11-03: every package 2.0.0-beta.1
+
+Every package is 2.0.0-beta.1, the unchanged ones included, so a project keeps one version of
+each. Only `testing` changed: its `flamework-test` CLI needs neither the transformer nor
+TypeScript. The sibling peer ranges ask for `^2.0.0-beta.1`, so a package left at 2.0.0-beta.0
+beside the others warns at install, as the transformer's version check would refuse it at build.
+Nothing that [Stability](docs/stability.md) covers changed: no layout, id or runtime name.
+
+### Upgrade notes
+
+- **A roblox-ts project only upgrades.** It keeps `@flamework-experimental/transformer` and
+  TypeScript 5 for its own build. Upgrade every `@flamework-experimental` package to 2.0.0-beta.1
+  together, as always: the transformer refuses a mix of versions.
+- **A project built without the TypeScript transformer can drop it.** A TypeScript 7.1 project
+  built with rbxts-rs that installed `@flamework-experimental/transformer` and TypeScript 5 only
+  for `flamework-test` can remove both: `testing` no longer has the transformer as a peer
+  dependency, and the CLI reads `flamework.config.json` itself.
 
 ### testing
 

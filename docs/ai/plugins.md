@@ -63,7 +63,7 @@ export const ScorePlugin = createScorePlugin();
 - **No `idGenerationMode` or `obfuscation`** in the package's `flamework.config.json`: its ids must
   be the same in every game.
 - **Core as a peer dependency,** as a `^` range from the release the package is built against
-  (`"^2.0.0-beta.0"`), and as a dev dependency at that release. A package compiled against one 2.x
+  (`"^2.0.0-beta.1"`), and as a dev dependency at that release. A package compiled against one 2.x
   release keeps working under a later one ([Stability](../stability.md)), so the range lets a game
   upgrade Flamework without waiting for the package. The same for any other Flamework package it
   uses.

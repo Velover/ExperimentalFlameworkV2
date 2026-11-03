@@ -118,7 +118,7 @@ users get a real TypeScript diagnostic with a source span rather than a stack tr
 | `api.factory.expr` | `string`, `number`, `bool`, `nil`, `identifier`, `array`, `object`, `call`, `new`, `property`, `element`, `binary`, `not`, `conditional`, `arrow`, `parenthesize` |
 | `api.factory.stmt` | `variable`, `expression`, `return`, `block`, `if` |
 | `api.options` | the plugin's `options` object from `flamework.config.json` |
-| `api.version` | the version of `@flamework-experimental/transformer` running the plugin, such as `"2.0.0-beta.0"` |
+| `api.version` | the version of `@flamework-experimental/transformer` running the plugin, such as `"2.0.0-beta.1"` |
 | `Type` | `isSubtypeOf`, `isSupertypeOf`, `isEquivalentTo`, `isUnion`, `isIntersection`, `isObjectLike`, `isArray`, `isTuple`, `isLiteral(kind?)`, `isPrimitive`, `isOptional`, `getNonNullable`, `getName`, `toString` |
 | `ObjectLikeType` | `getFields`, `getIndexSignatures`, `getCallSignatures`, `getConstructSignatures` |
 | `ArrayType` / `TupleArrayType` | `getElementType`, `isReadonly`, `getElements` |
