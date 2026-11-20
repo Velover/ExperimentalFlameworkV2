@@ -68,7 +68,9 @@ claude plugin install flamework@flamework-experimental --scope project
 ```
 
 or `/plugin install flamework@flamework-experimental` in a session. After upgrading Flamework,
-change the `ref` to the new release's tag. The Flamework templates come set up this way.
+change the `ref` to the new release's tag, then run
+`claude plugin update flamework@flamework-experimental --scope project`: moving the `ref` does not
+update an installed copy by itself. The Flamework templates come set up this way.
 
 **Another assistant,** or Claude Code without the plugin, reads the files that ship in core next to
 this guide, which match the version the project installed. A `CLAUDE.md` loads the rules with one

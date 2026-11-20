@@ -11,7 +11,8 @@ instructions, one per area, and `${CLAUDE_PLUGIN_ROOT}/docs/` holds the guide. W
 `@flamework-experimental/*` packages are another version, the guide in
 `node_modules/@flamework-experimental/core/docs/` and the files in its `ai/` folder match what is
 installed: prefer them. When the packages are newer, tell the user to point the plugin's `ref` in
-`.claude/settings.json` at their release's tag, `claude-plugin-v<version>`.
+`.claude/settings.json` at their release's tag, `claude-plugin-v<version>`, and then run
+`claude plugin update flamework@flamework-experimental --scope project`.
 
 ## Which Flamework
 
