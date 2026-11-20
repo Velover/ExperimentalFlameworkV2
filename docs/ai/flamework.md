@@ -1,9 +1,12 @@
 # Flamework v2
 
-Instructions for a coding assistant working in a project on Flamework v2. They ship inside
+Instructions for a coding assistant working in a project on Flamework v2. In Claude Code they are
+the `flamework` plugin, whose skills are these files, installed from the marketplace in Flamework's
+repository at the tag of the project's release ([For a coding
+assistant](../README.md#for-a-coding-assistant)). They also ship inside
 `@flamework-experimental/core`, in `node_modules/@flamework-experimental/core/docs/ai/`, so they
-match the version the project installed. A project loads this file from its `CLAUDE.md`, or its
-own assistant's instructions, with one line:
+match the version the project installed. Another assistant loads this file from its own
+instructions; Claude Code without the plugin, from the project's `CLAUDE.md`, with one line:
 
 ```
 @node_modules/@flamework-experimental/core/docs/ai/flamework.md

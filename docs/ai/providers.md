@@ -1,6 +1,6 @@
 # Flamework v2: providers, lifecycle, entry points
 
-For anything not covered here, read the guides of the installed version:
+For anything not covered here, read the guides:
 
 - `node_modules/@flamework-experimental/core/docs/guide/03-providers.md`
 - `node_modules/@flamework-experimental/core/docs/guide/04-lifecycle-events.md`

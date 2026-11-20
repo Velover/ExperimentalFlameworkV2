@@ -32,17 +32,51 @@ the end.
 
 ## For a coding assistant
 
-[`ai/`](ai/flamework.md) holds instructions for a coding assistant such as Claude Code. They ship in
-core next to this guide, so they match the version a project installed. A project loads them with
-one line in its `CLAUDE.md`:
+[`ai/`](ai/flamework.md) holds instructions for a coding assistant such as Claude Code.
+`flamework.md` is the rules every project follows. Before the assistant works on providers,
+components, networking, tests or a plugin, it sends it to the file for that area (`providers.md`,
+`components.md`, `networking.md`, `testing.md`, `plugins.md`).
+
+**In Claude Code** they are the `flamework` plugin: one skill per file (`flamework:flamework`,
+`flamework:providers`, `flamework:components`, `flamework:networking`, `flamework:testing`,
+`flamework:plugins`), with this guide inside. This repository is its marketplace,
+`flamework-experimental`, and from 2.0.0-beta.1 on each release has a tag,
+`claude-plugin-v<version>`, that pins the plugin to that release. A project registers both in its
+committed `.claude/settings.json`, with `<version>` the version of its `@flamework-experimental`
+packages:
+
+```json
+{
+	"extraKnownMarketplaces": {
+		"flamework-experimental": {
+			"source": {
+				"source": "github",
+				"repo": "Velover/ExperimentalFlameworkV2",
+				"ref": "claude-plugin-v<version>"
+			}
+		}
+	},
+	"enabledPlugins": { "flamework@flamework-experimental": true }
+}
+```
+
+The settings take effect once the folder is trusted, and do not install the plugin: each person runs
+once, in the project,
+
+```
+claude plugin install flamework@flamework-experimental --scope project
+```
+
+or `/plugin install flamework@flamework-experimental` in a session. After upgrading Flamework,
+change the `ref` to the new release's tag. The Flamework templates come set up this way.
+
+**Another assistant,** or Claude Code without the plugin, reads the files that ship in core next to
+this guide, which match the version the project installed. A `CLAUDE.md` loads the rules with one
+line:
 
 ```
 @node_modules/@flamework-experimental/core/docs/ai/flamework.md
 ```
-
-That file is the rules every project follows, loaded in every session. Before the assistant works on
-providers, components, networking, tests or a plugin, it sends it to the file for that area
-(`providers.md`, `components.md`, `networking.md`, `testing.md`, `plugins.md`).
 
 ## Reference
 

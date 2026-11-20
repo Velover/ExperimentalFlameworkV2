@@ -17,10 +17,11 @@ material:
 
 The guide also ships inside the core package, for the version you installed:
 `node_modules/@flamework-experimental/core/docs/README.md` is its index, and the pages are in
-`node_modules/@flamework-experimental/core/docs/guide/`. Core also ships instructions for a coding
-assistant, for the same version: a project's `CLAUDE.md` loads them with the line
-`@node_modules/@flamework-experimental/core/docs/ai/flamework.md` (see
-[For a coding assistant](docs/README.md#for-a-coding-assistant)).
+`node_modules/@flamework-experimental/core/docs/guide/`. The instructions for a coding assistant
+([`docs/ai`](docs/ai/flamework.md)) are a Claude Code plugin, `flamework`, made of skills, with
+this repository as its marketplace, `flamework-experimental`, and a tag per release
+(`claude-plugin-v<version>`). Core ships them too, for the same version, for other assistants. See
+[For a coding assistant](docs/README.md#for-a-coding-assistant) for both.
 
 The Flamework website documents v1, most of which no longer applies:
 
@@ -50,6 +51,21 @@ bun run test:place     # the in-place suite in Roblox Studio (tests/place); need
 | `packages/transformer` | The roblox-ts transformer |
 | `packages/transformer-plugin` | Public API for writing transformer plugins |
 | `packages/specs` | Runtime specs, built by `rbxtsc` and run under Lune |
+
+<!-- repository only: scripts/copy-readme.mjs leaves this block out of the packages' READMEs -->
+
+### Claude Code plugin
+
+[`claude-plugin/`](claude-plugin) is the `flamework` Claude Code plugin, and
+[`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) makes this repository its
+marketplace, `flamework-experimental`. The plugin is generated from the docs by
+`bun run build:claude-plugin` (`scripts/build-claude-plugin.mjs`): a skill per `docs/ai` file, and
+the guide, `docs/README.md` and `docs/stability.md` under `claude-plugin/docs`. Never edit it by
+hand: change the docs and run the script, and commit what it writes, since the marketplace serves
+the folder from git. `bun run test:packaging` fails while it differs from what the script would
+write (`node scripts/build-claude-plugin.mjs --check`).
+
+<!-- end repository only -->
 
 ### Tests
 

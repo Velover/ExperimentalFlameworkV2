@@ -7,7 +7,7 @@ small change never needs it.
 
 | The change | Run | Takes about |
 |---|---|---|
-| docs, comments, the CHANGELOG | nothing, unless the links of a shipped page changed (`docs/README.md`, `docs/guide/`, `docs/ai/`, a README): then `bun run test:packaging` | 1 min |
+| docs, comments, the CHANGELOG | nothing, unless the links of a shipped page changed (`docs/README.md`, `docs/guide/`, `docs/ai/`, a README): then `bun run test:packaging`. A change to `docs/ai/`, `docs/guide/`, `docs/README.md` or `docs/stability.md` also runs `bun run build:claude-plugin` and commits what it writes: the Claude Code plugin in `claude-plugin/` is generated from them, and `test:packaging` fails until it matches | 1 min |
 | `packages/testing/cli` | `bun test packages/testing/cli/tests` (one file when the change is local) and `tsc -p packages/testing/cli` | 20 s |
 | runtime code in `packages/core`, `components`, `networking`, `testing/src` | `bun run build`, then `bun run test:runtime` | 3 min |
 | `packages/transformer` | the test files of that area: `bun test --timeout 120000 packages/transformer/tests/<file>` | 1–3 min |
@@ -22,6 +22,11 @@ small change never needs it.
   changed or removed line is a changed layout), since the serializer layouts and their hashes are
   frozen for 2.x; and `bun run test:packaging`, whose `abi.test.ts` pins the package ids and runtime
   names. Neither is rewritten to make a release pass (docs/stability.md).
+- **The Claude Code plugin is released with the packages.** After the version bump, run
+  `bun run build:claude-plugin` (it takes the plugin's version from the packages') and commit
+  `claude-plugin/` with the release. Tag that commit `claude-plugin-v<version>` (annotated, pushed
+  with the release): projects pin the marketplace to the tag, so the templates' `.claude/settings.json`
+  then move their `ref` to it.
 - **Ask first, saying why and how long:**
   - `bun run test` (every suite);
   - the whole `test:unit` (about 12 min);

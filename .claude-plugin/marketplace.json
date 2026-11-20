@@ -1,0 +1,16 @@
+{
+	"name": "flamework-experimental",
+	"owner": {
+		"name": "Velover"
+	},
+	"metadata": {
+		"description": "Flamework v2 (@flamework-experimental) for Claude Code. Pin it to a release with the tag claude-plugin-v<version>."
+	},
+	"plugins": [
+		{
+			"name": "flamework",
+			"source": "./claude-plugin",
+			"description": "Flamework v2 for Claude Code: the rules every @flamework-experimental project follows, a skill each for providers, components, networking, testing and plugins, and the guide of the same release."
+		}
+	]
+}

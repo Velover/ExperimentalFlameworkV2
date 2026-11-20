@@ -1,0 +1,21 @@
+{
+	"name": "flamework",
+	"version": "2.0.0-beta.1",
+	"description": "Flamework v2 for Claude Code: the rules every @flamework-experimental project follows, a skill each for providers, components, networking, testing and plugins, and the guide of the same release.",
+	"author": {
+		"name": "Velover",
+		"url": "https://github.com/Velover"
+	},
+	"homepage": "https://github.com/Velover/ExperimentalFlameworkV2#readme",
+	"repository": "https://github.com/Velover/ExperimentalFlameworkV2",
+	"license": "MIT",
+	"keywords": [
+		"flamework",
+		"roblox",
+		"roblox-ts",
+		"luau",
+		"dependency-injection",
+		"components",
+		"networking"
+	]
+}

@@ -18,6 +18,7 @@
     "dev:link": "node ./scripts/link-all.mjs",
     "prepare:readme": "node ./scripts/copy-readme.mjs",
     "prepare:docs": "node ./scripts/copy-docs.mjs",
+    "build:claude-plugin": "node ./scripts/build-claude-plugin.mjs",
     "prepare:publish": "bun run prepare:readme && bun run prepare:docs && bun run build"
   },
   "devDependencies": {

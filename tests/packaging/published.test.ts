@@ -7,7 +7,8 @@ import { links, REPOSITORY, rewriteLinks, withoutRepositoryOnly } from "../../sc
 /**
  * Guards what the published tarballs hold beyond the Luau: the Rojo project files that let a game map
  * the whole `node_modules/@flamework-experimental` folder in one line, the guide that ships in core
- * so that a game's own docs can point at the version it installed, and the links in the READMEs.
+ * so that a game's own docs can point at the version it installed, the links in the READMEs, and the
+ * Claude Code plugin made from the same docs (scripts/build-claude-plugin.mjs).
  *
  * The file lists come from the packers themselves, `npm pack --dry-run` and `bun pm pack --dry-run`
  * (which `bun publish` packs with), not from reading `files`.
@@ -158,11 +159,19 @@ function anchors(text: string): Set<string> {
  * Every problem with the links of a shipped Markdown file: each must name a file the package ships
  * (relative), a file of the repository it does not ship (on GitHub, `blob` or `tree` as it is), or
  * another site over https, and every anchor into the repository must name a heading of its target.
+ * `folder` is where the shipped files are (the package's folder unless given), and `prepare` turns
+ * the file's text into what its links are read from.
  */
-function linkProblems(pkg: string, file: string, shipped: string[]): string[] {
+function linkProblems(
+	pkg: string,
+	file: string,
+	shipped: string[],
+	folder = path.join(ROOT, "packages", pkg),
+	prepare = (text: string) => text,
+): string[] {
 	const problems: string[] = [];
-	const read = (shippedFile: string) => fs.readFileSync(path.join(ROOT, "packages", pkg, shippedFile), "utf8");
-	const text = read(file);
+	const read = (shippedFile: string) => fs.readFileSync(path.join(folder, shippedFile), "utf8");
+	const text = prepare(read(file));
 
 	for (const target of links(text)) {
 		const [linked, anchor] = target.split("#", 2) as [string, string | undefined];
@@ -341,6 +350,62 @@ describe("testing's own README", () => {
 		}
 
 		expect(linkProblems("testing", "README.md", ["README.md"])).toEqual([]);
+	});
+});
+
+describe("the Claude Code plugin", () => {
+	const PLUGIN = path.join(ROOT, "claude-plugin");
+	const docs = ["docs/README.md", "docs/stability.md", ...guide];
+	const skills = ai.map((file) => path.posix.basename(file, ".md"));
+	const skillFile = (name: string) => `skills/${name}/SKILL.md`;
+	const json = (file: string) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
+
+	// The marketplace serves the plugin from git: what is committed must be what the docs make now.
+	test("is what scripts/build-claude-plugin.mjs writes from the docs", () => {
+		expect(run("node", [path.join(ROOT, "scripts", "build-claude-plugin.mjs"), "--check"], ROOT)).toContain(
+			"up to date",
+		);
+	});
+
+	test("has a skill per docs/ai file, the packages' version, and the repository as its marketplace", () => {
+		const manifest = json("claude-plugin/.claude-plugin/plugin.json");
+		expect(manifest.name).toBe("flamework");
+		expect(manifest.version).toBe(json("packages/core/package.json").version);
+
+		const marketplace = json(".claude-plugin/marketplace.json");
+		expect(marketplace.name).toBe("flamework-experimental");
+		expect(marketplace.plugins).toEqual([
+			expect.objectContaining({ name: "flamework", source: "./claude-plugin" }),
+		]);
+
+		expect(fs.readdirSync(path.join(PLUGIN, "skills")).sort()).toEqual(skills);
+		for (const name of skills) {
+			const text = fs.readFileSync(path.join(PLUGIN, skillFile(name)), "utf8");
+			expect(text).toMatch(new RegExp(`^---\\r?\\nname: ${name}\\r?\\ndescription: "`));
+		}
+	});
+
+	test("links only to its own copy of the docs, and to the repository on GitHub for the rest, with every anchor resolving", () => {
+		const shipped = [...docs, ...skills.map(skillFile)];
+		// A skill names the plugin's files from its root, two folders up from the skill's.
+		const fromSkill = (text: string) => text.replaceAll("${CLAUDE_PLUGIN_ROOT}/", "../../");
+		const problems = [
+			...docs.flatMap((file) => linkProblems("claude-plugin", file, shipped, PLUGIN)),
+			...skills.flatMap((name) => linkProblems("claude-plugin", skillFile(name), shipped, PLUGIN, fromSkill)),
+		];
+		expect(problems).toEqual([]);
+	});
+
+	test("names only files the plugin holds, and none of core's docs/ai, which are its skills", () => {
+		const problems: string[] = [];
+		for (const name of skills) {
+			const text = fs.readFileSync(path.join(PLUGIN, skillFile(name)), "utf8");
+			if (text.includes("core/docs/ai")) problems.push(`${name}: names core's docs/ai`);
+			for (const [, file] of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([^\s`)#]+)/g)) {
+				if (!fs.existsSync(path.join(PLUGIN, file!))) problems.push(`${name}: ${file} is not in the plugin`);
+			}
+		}
+		expect(problems).toEqual([]);
 	});
 });
 
