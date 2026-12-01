@@ -39,6 +39,17 @@ small change never needs it.
 - Give subagents the same budget: name the tests they may run.
 - Say what you ran and what you skipped.
 
+## Nothing private in the repository
+
+The repository and the npm packages are public, and so is every commit message.
+- Never name a private project Flamework was tested on: not its name, its place or universe ids,
+  or its file and folder names. Write "a real game", or use a neutral fixture such as
+  `"Other Game"` with placeId `123`.
+- No absolute local paths in commit messages, docs, tests, fixtures or the CHANGELOG: no drive
+  letters with real folders, no user folders. Use paths relative to the repository, or neutral
+  fixtures like `C:/Users/me`.
+- Before pushing, search the diff and the commit messages for both.
+
 ## Waiting for long commands: don't poll
 
 - Run a long command (a test run, a full build, Studio) in the background and let its completion
